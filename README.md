@@ -1,60 +1,21 @@
+# Programowanie internetowe – laboratoria Django
 
+Projekt **Moje hobby** (programowanie), rozwijany na kolejnych laboratoriach.
+Każde laboratorium to osobny, kompletny projekt Django we własnym folderze.
 
-\# Moje hobby
+| Folder | Laboratorium | Zakres |
+|---|---|---|
+| [`lab1/`](lab1/) | LAB 1 | URL → View → Template → HTML + CSS, dane w kodzie |
+| [`lab2/`](lab2/) | LAB 2 | Model `Technology`, migracje, Django Admin, ORM, strona szczegółów, 404 |
 
+## Uruchomienie wybranego laboratorium
+```
+cd lab2            # albo lab1
+python -m venv venv
+source venv/bin/activate        # Windows: venv\Scripts\activate
+pip install -r requirements.txt
+python manage.py migrate
+python manage.py runserver
+```
 
-
-\## Opis projektu
-
-Prosta strona internetowa wykonana w Django, prezentująca moje zainteresowanie programowaniem.
-
-
-
-\## Wymagania
-
-\- Python 3.10 lub nowszy
-
-\- Django
-
-
-
-\## Instalacja
-
-1\. Sklonuj repozytorium.
-
-2\. Utwórz i aktywuj środowisko wirtualne.
-
-3\. Zainstaluj zależności:
-
-
-
-&#x20;  pip install -r requirements.txt
-
-
-
-\## Uruchomienie serwera
-
-W katalogu zawierającym plik manage.py wykonaj:
-
-
-
-&#x20;  python manage.py runserver
-
-
-
-Następnie otwórz w przeglądarce:
-
-http://127.0.0.1:8000/
-
-
-
-\## Podstrony
-
-\- / — strona główna
-
-\- /about/ — informacje o hobby
-
-\- /gallery/ — galeria
-
-
-
+Szczegóły każdego laboratorium są w pliku `README.md` w jego folderze.
