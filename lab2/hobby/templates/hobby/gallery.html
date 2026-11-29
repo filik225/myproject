@@ -1,0 +1,50 @@
+{% extends "hobby/base.html" %}
+
+{% block title %}Moje zainteresowania | MojeHobby{% endblock %}
+
+{% block content %}
+
+<section class="page-banner">
+    <div class="container">
+        <span class="eyebrow">MOJE TECHNOLOGICZNE INSPIRACJE</span>
+        <h1>Co kryje się za moim hobby?</h1>
+        <p>Poznaj technologie, które chcę rozwijać i wykorzystywać w praktycznych projektach.</p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="section-heading">
+            <h2>Technologie, które poznaję</h2>
+            <p>Dane pochodzą z bazy danych. Najpierw widać technologie, których aktualnie się uczę.</p>
+            <div class="stats">
+                <span class="stat"><strong>{{ total_count }}</strong> technologii w bazie</span>
+                <span class="stat"><strong>{{ learning_count }}</strong> aktualnie w nauce</span>
+            </div>
+        </div>
+
+        <div class="card-grid gallery-grid">
+            {% for technology in technologies %}
+            <a class="project-card card-link" href="{% url 'gallery_detail' technology.pk %}">
+                <div class="project-number">{{ forloop.counter|stringformat:"02d" }} / {{ technology.category }}</div>
+                <div class="project-symbol">{{ technology.symbol }}</div>
+                <h3>{{ technology.name }}</h3>
+                <p>{{ technology.description|truncatewords:22 }}</p>
+                <div class="tag-list">
+                    <span class="tag">{{ technology.get_category_display }}</span>
+                    <span class="tag">Poziom {{ technology.skill_level }}/5</span>
+                    {% if technology.currently_learning %}
+                        <span class="tag tag-active">● W trakcie nauki</span>
+                    {% else %}
+                        <span class="tag tag-muted">Opanowane</span>
+                    {% endif %}
+                </div>
+            </a>
+            {% empty %}
+            <p>Brak technologii w bazie. Dodaj je w panelu administratora.</p>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+{% endblock %}
