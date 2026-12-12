@@ -1,0 +1,54 @@
+{% extends "hobby/base.html" %}
+{% load static %}
+
+{% block title %}TaskBoard | MojeHobby{% endblock %}
+
+{% block extra_head %}
+<link rel="stylesheet" href="{% static 'tasks/taskboard.css' %}">
+<script src="{% static 'tasks/taskboard.js' %}" defer></script>
+{% endblock %}
+
+{% block content %}
+
+<section class="page-banner">
+    <div class="container">
+        <span class="eyebrow">LAB 3 · JAVASCRIPT</span>
+        <h1>TaskBoard</h1>
+        <p>Lista zadań zapisana w bazie Django. Dodawanie, zmiana statusu, usuwanie i filtrowanie działają bez przeładowania strony.</p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container taskboard">
+
+        <form id="task-form" class="task-form" novalidate>
+            {% csrf_token %}
+            <label for="task-title" class="visually-hidden">Treść zadania</label>
+            <input id="task-title" name="title" type="text" maxlength="200"
+                   placeholder="Co jest do zrobienia?" autocomplete="off"
+                   aria-describedby="message">
+            <button id="task-submit" class="button button-primary" type="submit">Dodaj zadanie</button>
+        </form>
+
+        <div id="message" class="task-message" role="status" aria-live="polite" hidden></div>
+
+        <div class="task-toolbar">
+            <div class="task-filters" role="group" aria-label="Filtr zadań">
+                <button type="button" class="filter-button is-active" data-filter="all" aria-pressed="true">Wszystkie</button>
+                <button type="button" class="filter-button" data-filter="active" aria-pressed="false">Aktywne</button>
+                <button type="button" class="filter-button" data-filter="completed" aria-pressed="false">Ukończone</button>
+            </div>
+
+            <div class="stats task-summary">
+                <span class="stat">Wszystkie: <strong id="count-total">0</strong></span>
+                <span class="stat">Aktywne: <strong id="count-active">0</strong></span>
+                <span class="stat">Ukończone: <strong id="count-completed">0</strong></span>
+            </div>
+        </div>
+
+        <ul id="task-list" class="task-list" aria-live="polite"></ul>
+        <p id="task-empty" class="task-empty">Ładowanie zadań…</p>
+    </div>
+</section>
+
+{% endblock %}
