@@ -1,0 +1,86 @@
+[
+  {
+    "model": "hobby.technology",
+    "pk": 1,
+    "fields": {
+      "name": "Django",
+      "category": "WEB",
+      "symbol": "</>",
+      "description": "Framework w Pythonie, który pozwala przygotować logikę aplikacji po stronie serwera: adresy URL, widoki, szablony i modele połączone z bazą danych.\n\nNa zajęciach buduję w nim projekt Moje hobby.",
+      "skill_level": 3,
+      "started_on": "2026-10-01",
+      "currently_learning": true,
+      "docs_url": "https://docs.djangoproject.com/"
+    }
+  },
+  {
+    "model": "hobby.technology",
+    "pk": 2,
+    "fields": {
+      "name": "Python",
+      "category": "CODE",
+      "symbol": "{ }",
+      "description": "Python pozwala tworzyć czytelny kod, automatyzować zadania i budować aplikacje. To również dobry sposób na ćwiczenie analitycznego myślenia.",
+      "skill_level": 4,
+      "started_on": "2024-09-01",
+      "currently_learning": false,
+      "docs_url": "https://docs.python.org/3/"
+    }
+  },
+  {
+    "model": "hobby.technology",
+    "pk": 3,
+    "fields": {
+      "name": "HTML i CSS",
+      "category": "DESIGN",
+      "symbol": "✳",
+      "description": "HTML odpowiada za strukturę strony, CSS za jej wygląd. Dobra aplikacja powinna być intuicyjna, dlatego ważne są przejrzysty układ, czytelna typografia i wygodna nawigacja.",
+      "skill_level": 4,
+      "started_on": "2024-02-15",
+      "currently_learning": false,
+      "docs_url": "https://developer.mozilla.org/pl/docs/Web/HTML"
+    }
+  },
+  {
+    "model": "hobby.technology",
+    "pk": 4,
+    "fields": {
+      "name": "SQL i SQLite",
+      "category": "DATA",
+      "symbol": "▤",
+      "description": "Bazy danych przechowują informacje aplikacji. Uczę się, jak Django przez ORM zamienia kod w Pythonie na zapytania SQL do bazy SQLite.",
+      "skill_level": 2,
+      "started_on": "2026-11-20",
+      "currently_learning": true,
+      "docs_url": "https://www.sqlite.org/docs.html"
+    }
+  },
+  {
+    "model": "hobby.technology",
+    "pk": 5,
+    "fields": {
+      "name": "Linux i sieci",
+      "category": "SYSTEMS",
+      "symbol": "01",
+      "description": "Interesuje mnie poznawanie systemów komputerowych, sieci oraz narzędzi, które umożliwiają uruchamianie i utrzymywanie aplikacji, np. na serwerze PythonAnywhere.",
+      "skill_level": 2,
+      "started_on": "2025-03-10",
+      "currently_learning": true,
+      "docs_url": "https://www.pythonanywhere.com/help/"
+    }
+  },
+  {
+    "model": "hobby.technology",
+    "pk": 6,
+    "fields": {
+      "name": "Git i GitHub",
+      "category": "OTHER",
+      "symbol": "↗",
+      "description": "System kontroli wersji pozwala śledzić zmiany w kodzie, wracać do poprzednich wersji i współpracować z innymi. Każde laboratorium zapisuję jako kolejne commity.",
+      "skill_level": 3,
+      "started_on": "2025-10-05",
+      "currently_learning": true,
+      "docs_url": "https://git-scm.com/doc"
+    }
+  }
+]
