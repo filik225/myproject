@@ -140,6 +140,9 @@ CSRF_COOKIE_SAMESITE = 'Lax'
 | `12-cors-niedozwolony-konsola.png`, `13-cors-niedozwolony-network.png` | `:5501` – zablokowany |
 | `14-cors-preflight-options.png`, `15-cors-post-403-csrf.png` | preflight OPTIONS przechodzi, POST odrzucony przez CSRF |
 | `16-cookies-lokalnie.png` | Application → Cookies: `sessionid` HttpOnly, SameSite=Lax |
+| `17-produkcja-post-201.png` | PythonAnywhere (HTTPS): POST z tokenem → 201 |
+| `18-produkcja-csrf-403.png` | PythonAnywhere: POST bez tokenu → 403 |
+| `19-produkcja-cookies.png` | PythonAnywhere: `csrftoken` z flagami Secure i SameSite=Lax |
 
 ## Publikacja
 
