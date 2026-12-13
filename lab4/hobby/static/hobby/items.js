@@ -1,4 +1,3 @@
-// LAB 4: pobieranie technologii z API Django przez fetch() i budowanie DOM.
 'use strict';
 
 const ITEMS_API_URL = '/api/items/';
@@ -11,7 +10,6 @@ const summaryBox = document.getElementById('api-summary');
 const resultsBox = document.getElementById('api-results');
 const urlPreview = document.getElementById('api-url');
 
-// ---------- budowanie adresu z filtrami ----------
 function buildApiUrl() {
     const params = new URLSearchParams();
     new FormData(filtersForm).forEach((value, key) => {
@@ -21,7 +19,6 @@ function buildApiUrl() {
     return query ? `${ITEMS_API_URL}?${query}` : ITEMS_API_URL;
 }
 
-// ---------- stan interfejsu ----------
 function setLoading(isLoading) {
     loadingInfo.hidden = !isLoading;
     loadButton.disabled = isLoading;
@@ -40,7 +37,6 @@ function clearResults() {
     resultsBox.replaceChildren();
 }
 
-// ---------- pobieranie ----------
 async function loadItems(url = buildApiUrl()) {
     urlPreview.textContent = url;
     clearResults();
@@ -76,7 +72,6 @@ async function loadItems(url = buildApiUrl()) {
     }
 }
 
-// ---------- renderowanie ----------
 function createElement(tag, className, text) {
     const element = document.createElement(tag);
     if (className) element.className = className;
@@ -131,7 +126,6 @@ function pluralRecords(n) {
     return last >= 2 && last <= 4 && (lastTwo < 12 || lastTwo > 14) ? 'rekordy' : 'rekordów';
 }
 
-// ---------- zdarzenia ----------
 filtersForm.addEventListener('submit', (event) => {
     event.preventDefault(); // bez przeładowania strony
     loadItems();

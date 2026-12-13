@@ -28,7 +28,6 @@ def gallery(request):
         "technologies": technologies,
         "total_count": Technology.objects.count(),
         "learning_count": Technology.objects.filter(currently_learning=True).count(),
-        # LAB 4: lista kategorii do filtra w sekcji pobierającej dane z API
         "categories": Technology.CATEGORY_CHOICES,
     }
     return render(request, "hobby/gallery.html", context)
@@ -39,8 +38,6 @@ def gallery_detail(request, pk):
     technology = get_object_or_404(Technology, pk=pk)
     return render(request, "hobby/gallery_detail.html", {"technology": technology})
 
-
-# ---------- LAB 4: API JSON ----------
 
 BOOL_VALUES = {"true": True, "1": True, "false": False, "0": False}
 
@@ -67,7 +64,6 @@ def technology_to_dict(technology):
 
 def api_error(message, status):
     return JsonResponse({"error": message}, status=status, json_dumps_params=JSON_PARAMS)
-
 
 
 def api_items(request):

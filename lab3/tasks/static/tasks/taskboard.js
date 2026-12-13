@@ -1,13 +1,10 @@
-// TaskBoard – frontend: fetch() + DOM, bez przeładowania strony.
 'use strict';
 
 const API_URL = '/api/tasks/';
 
-// ---------- stan aplikacji ----------
 let tasks = [];            // tablica obiektów {id, title, completed, created_at}
 let currentFilter = 'all'; // 'all' | 'active' | 'completed'
 
-// ---------- elementy DOM ----------
 const form = document.getElementById('task-form');
 const titleInput = document.getElementById('task-title');
 const submitButton = document.getElementById('task-submit');
@@ -19,7 +16,6 @@ const countTotal = document.getElementById('count-total');
 const countActive = document.getElementById('count-active');
 const countCompleted = document.getElementById('count-completed');
 
-// ---------- komunikaty ----------
 let messageTimer = null;
 
 function showMessage(text, type = 'error') {
@@ -38,7 +34,6 @@ function hideMessage() {
     messageBox.textContent = '';
 }
 
-// ---------- komunikacja z API ----------
 function getCsrfToken() {
     const field = form.querySelector('input[name="csrfmiddlewaretoken"]');
     return field ? field.value : '';
@@ -77,7 +72,6 @@ async function apiRequest(url, method = 'GET', body = null) {
     return data;
 }
 
-// ---------- pobieranie ----------
 async function loadTasks() {
     try {
         tasks = await apiRequest(API_URL);
@@ -89,7 +83,6 @@ async function loadTasks() {
     }
 }
 
-// ---------- filtrowanie i liczniki ----------
 function getFilteredTasks() {
     if (currentFilter === 'active') {
         return tasks.filter((task) => !task.completed);
@@ -117,7 +110,6 @@ function setFilter(filter) {
     renderTasks();
 }
 
-// ---------- renderowanie ----------
 function formatDate(isoString) {
     return new Date(isoString).toLocaleString('pl-PL', {
         day: '2-digit', month: '2-digit', year: 'numeric',
@@ -185,7 +177,6 @@ function renderTasks() {
     updateSummary();
 }
 
-// ---------- operacje ----------
 function setItemBusy(id, busy) {
     const item = taskList.querySelector(`[data-id="${id}"]`);
     if (item) {
@@ -254,7 +245,6 @@ async function deleteTask(id) {
     renderTasks();
 }
 
-// ---------- zdarzenia ----------
 form.addEventListener('submit', addTask);
 
 titleInput.addEventListener('input', () => {

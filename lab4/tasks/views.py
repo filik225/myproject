@@ -7,8 +7,6 @@ from django.views.decorators.csrf import ensure_csrf_cookie
 from .models import Task
 
 
-# ---------- pomocnicze ----------
-
 def error_response(message, status, errors=None):
     """Jednolity format błędu: {"error": "...", "errors": {...}}."""
     payload = {"error": message}
@@ -46,15 +44,11 @@ def clean_title(value):
     return title, None
 
 
-# ---------- strona ----------
-
 @ensure_csrf_cookie
 def taskboard(request):
     """Strona TaskBoard - dane dociąga JavaScript z /api/tasks/."""
     return render(request, "tasks/taskboard.html")
 
-
-# ---------- API ----------
 
 def task_list(request):
     """GET - lista zadań, POST - nowe zadanie."""
@@ -91,7 +85,6 @@ def task_detail(request, pk):
         task.delete()
         return JsonResponse({"deleted": pk})
 
-    # PATCH
     data, error = parse_json_body(request)
     if error:
         return error
