@@ -1,0 +1,106 @@
+{% extends "hobby/base.html" %}
+
+{% block title %}Moje zainteresowania | MojeHobby{% endblock %}
+
+{% block extra_head %}
+{% load static %}
+<script src="{% static 'hobby/items.js' %}" defer></script>
+{% endblock %}
+
+{% block content %}
+
+<section class="page-banner">
+    <div class="container">
+        <span class="eyebrow">MOJE TECHNOLOGICZNE INSPIRACJE</span>
+        <h1>Co kryje się za moim hobby?</h1>
+        <p>Poznaj technologie, które chcę rozwijać i wykorzystywać w praktycznych projektach.</p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="section-heading">
+            <h2>Technologie, które poznaję</h2>
+            <p>Dane pochodzą z bazy danych. Najpierw widać technologie, których aktualnie się uczę.</p>
+            <div class="stats">
+                <span class="stat"><strong>{{ total_count }}</strong> technologii w bazie</span>
+                <span class="stat"><strong>{{ learning_count }}</strong> aktualnie w nauce</span>
+            </div>
+        </div>
+
+        <div class="card-grid gallery-grid">
+            {% for technology in technologies %}
+            <a class="project-card card-link" href="{% url 'gallery_detail' technology.pk %}">
+                <div class="project-number">{{ forloop.counter|stringformat:"02d" }} / {{ technology.category }}</div>
+                <div class="project-symbol">{{ technology.symbol }}</div>
+                <h3>{{ technology.name }}</h3>
+                <p>{{ technology.description|truncatewords:22 }}</p>
+                <div class="tag-list">
+                    <span class="tag">{{ technology.get_category_display }}</span>
+                    <span class="tag">Poziom {{ technology.skill_level }}/5</span>
+                    {% if technology.currently_learning %}
+                        <span class="tag tag-active">● W trakcie nauki</span>
+                    {% else %}
+                        <span class="tag tag-muted">Opanowane</span>
+                    {% endif %}
+                </div>
+            </a>
+            {% empty %}
+            <p>Brak technologii w bazie. Dodaj je w panelu administratora.</p>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section class="section api-section" id="api">
+    <div class="container">
+        <div class="section-heading">
+            <span class="eyebrow">LAB 4 · DANE Z API</span>
+            <h2>Technologie pobierane przez fetch()</h2>
+            <p>Ta sekcja nie jest wypełniana przez szablon. Po kliknięciu przycisku JavaScript pobiera JSON z <code>/api/items/</code> i buduje karty w DOM, bez przeładowania strony.</p>
+        </div>
+
+        <form id="api-filters" class="api-filters" aria-label="Filtry danych z API">
+            <label>
+                <span>Status nauki</span>
+                <select name="learning">
+                    <option value="">Wszystkie</option>
+                    <option value="true">W trakcie nauki</option>
+                    <option value="false">Opanowane</option>
+                </select>
+            </label>
+            <label>
+                <span>Kategoria</span>
+                <select name="category">
+                    <option value="">Wszystkie</option>
+                    {% for code, label in categories %}
+                    <option value="{{ code }}">{{ label }}</option>
+                    {% endfor %}
+                </select>
+            </label>
+            <label>
+                <span>Minimalny poziom</span>
+                <select name="min_level">
+                    <option value="">Dowolny</option>
+                    <option value="2">2/5 i więcej</option>
+                    <option value="3">3/5 i więcej</option>
+                    <option value="4">4/5 i więcej</option>
+                    <option value="5">5/5</option>
+                </select>
+            </label>
+            <button id="load-items" class="button button-primary" type="submit">Wczytaj dane</button>
+        </form>
+
+        <p class="api-request">Żądanie: <code id="api-url">—</code></p>
+
+        <p id="api-loading" class="api-status api-status-loading" role="status" hidden>
+            <span class="spinner" aria-hidden="true"></span> Ładowanie danych z serwera…
+        </p>
+        <p id="api-message" class="api-status" role="alert" hidden></p>
+        <p id="api-summary" class="api-summary" hidden></p>
+
+        <div id="api-results" class="card-grid gallery-grid api-results" aria-live="polite"></div>
+    </div>
+</section>
+
+{% endblock %}

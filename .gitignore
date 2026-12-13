@@ -4,3 +4,4 @@ __pycache__/
 staticfiles/
 *.zip
 /lab4/db.sqlite3
+/lab5/db.sqlite3

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test CORS</title>
+    <link rel="icon" href="data:,">
+    <style>
+        body { font-family: system-ui, sans-serif; max-width: 760px; margin: 40px auto; padding: 0 16px; color: #1f2937; }
+        h1 { font-size: 1.5rem; }
+        .origin { color: #4b5563; }
+        button { padding: 8px 14px; margin: 4px 8px 4px 0; cursor: pointer; }
+        pre { background: #f3f4f6; border: 1px solid #d1d5db; border-radius: 6px; padding: 12px; min-height: 1.5em; white-space: pre-wrap; }
+    </style>
+</head>
+<body>
+    <h1>Test CORS</h1>
+    <p class="origin">Ta strona: <strong id="origin"></strong> · API: <strong>http://127.0.0.1:8000</strong></p>
+
+    <h2>1. Odczyt (GET /api/cors-test/)</h2>
+    <button id="check">Sprawdz CORS</button>
+    <pre id="result"></pre>
+
+    <h2>2. Zapis z innego originu (POST /api/tasks/)</h2>
+    <p>Próba dodania zadania bez tokenu CSRF. Pokazuje, że CORS nie daje prawa do zmiany danych.</p>
+    <button id="post-check">Wyslij POST</button>
+    <pre id="post-result"></pre>
+
+    <script>
+        const API = "http://127.0.0.1:8000";
+        document.querySelector("#origin").textContent = window.location.origin;
+
+        document.querySelector("#check").onclick = async () => {
+            try {
+                const response = await fetch(API + "/api/cors-test/");
+                const data = await response.json();
+                document.querySelector("#result").textContent =
+                    JSON.stringify(data);
+            } catch (error) {
+                document.querySelector("#result").textContent =
+                    "Blad odczytu odpowiedzi: " + error;
+            }
+        };
+
+        document.querySelector("#post-check").onclick = async () => {
+            const output = document.querySelector("#post-result");
+            try {
+                const response = await fetch(API + "/api/tasks/", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ title: "Zadanie z innego originu" }),
+                });
+                const data = await response.json();
+                output.textContent = "HTTP " + response.status + "\n" + JSON.stringify(data, null, 2);
+            } catch (error) {
+                output.textContent = "Blad odczytu odpowiedzi: " + error;
+            }
+        };
+    </script>
+</body>
+</html>
