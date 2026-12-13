@@ -96,6 +96,9 @@ TEMPLATES = [
 
 WSGI_APPLICATION = 'lab0.wsgi.application'
 
+# Typ klucza głównego zgodny z migracjami (Django 4.2 na serwerze domyślnie użyłby AutoField)
+DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
+
 
 # Database
 # https://docs.djangoproject.com/en/6.1/ref/settings/#databases
